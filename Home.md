@@ -112,7 +112,7 @@ The policy listing for Swift Dialog: (Make sure to scope it to all users)
 
 The details of the policy itself.  Notice the trigger name in the "Custom" seciton
 
-![](./README-JAMFTrigger.png)
+<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFTrigger.png)" />
 
 And what gets installed during the policy execution.  
 
