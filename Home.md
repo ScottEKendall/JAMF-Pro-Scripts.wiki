@@ -108,15 +108,15 @@ All of my scripts will check for specific items (Swift Dialog, Banner Images, jq
 
 The policy listing for Swift Dialog: (Make sure to scope it to all users)
 
-<img alt="JAMFPolicy" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFPolicy.png)" />
+<img src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFPolicy.png" />
 
 The details of the policy itself.  Notice the trigger name in the "Custom" seciton
 
-<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFTrigger.png)" />
+<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFTrigger.png" />
 
 And what gets installed during the policy execution.  
 
-![](./README_JAMFPackage.png)
+<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README_JAMFPackage.png" />
 
 ### Passed in Variables ###
 
