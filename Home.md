@@ -65,7 +65,7 @@ DIALOG_INSTALL_POLICY="install_SwiftDialog"
 
 The ```SUPPORT_DIR``` is the starting directory of where you want to store all of your logs, images, screenshots, etc.  Currently this is how I format my structure (mine starts at /Library/Application Support/GiantEagle)
 
-![](./README-FileStructure.png)
+<img width="1190" height="997" alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-FileStructure.png" />
 
 ### Defaults Configuration File ###
 
