@@ -65,7 +65,7 @@ DIALOG_INSTALL_POLICY="install_SwiftDialog"
 
 The ```SUPPORT_DIR``` is the starting directory of where you want to store all of your logs, images, screenshots, etc.  Currently this is how I format my structure (mine starts at /Library/Application Support/GiantEagle)
 
-<img width="1190" height="997" alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-FileStructure.png" />
+<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-FileStructure.png" />
 
 ### Defaults Configuration File ###
 
@@ -108,7 +108,7 @@ All of my scripts will check for specific items (Swift Dialog, Banner Images, jq
 
 The policy listing for Swift Dialog: (Make sure to scope it to all users)
 
-![](./README-JAMFPolicy.png)
+<img alt="JAMFPolicy" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/README-JAMFPolicy.png)" />
 
 The details of the policy itself.  Notice the trigger name in the "Custom" seciton
 
