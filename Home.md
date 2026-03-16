@@ -100,6 +100,10 @@ If that file exists, the data is read in, otherwise they have to be declared ins
 
 `SD_ICON_FILE` & `OVERLAY_ICON`: The Location of a PNG, JPG or ICNS or Web URL file that you want to display as the main & overlay icon respectively.  I wrote a nifty app to help in creating both Icons and Overlay Icons [here](https://github.com/ScottEKendall/JAMF-Pro-Scripts/tree/main/DialogIconCreator)
 
+This is what the Config Profile looks like in JAMF if you need to set it up on your server
+
+<img alt="FileStructure" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/ScriptDefaults.png" />
+
 ### Trigger Installs ###
 
 All of my scripts will check for specific items (Swift Dialog, Banner Images, jq, etc).  If those items are not present before the script runs, it will call the trigger policy.  The is a custom name that you give a JAMF policy that will install a piece of software for you.  For example, this is what I have if SwiftDialog is not installed already:
