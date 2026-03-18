@@ -1,4 +1,4 @@
-# JAMF-Pro-Scripts
+# General Overview & Setup
 
 Scripts that I have developed over the years working with JAMF Pro
 
