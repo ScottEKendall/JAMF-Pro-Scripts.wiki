@@ -1,10 +1,8 @@
 # General Overview & Setup
 
-Scripts that I have developed over the years working with JAMF Pro
+All of my scripts use a common "header" section, that do not require many changes between scripts.  I do use config profiles to read in some "common" items such as my window banner and support file location.
 
-The information below is a summary of how my support folders are constructed and what the variables are:
-
-### Application Variables ###
+### Script Header ###
 
 ```
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
