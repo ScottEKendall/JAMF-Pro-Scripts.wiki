@@ -9,7 +9,7 @@ Several of my scripts are used for various purposes in my daily workflow.  I wil
 
 `[Automation]` - I have reoccurring tasks setup on my server on a weekly/monthly basis
 
-`[Back-End]` - This are scripts that are used on my server, not necessarily run by the user, but serve as notifications primary during script execution.
+`[Back-End]` - This are scripts that are used on my server, not necessarily run by the user, but serve as notifications primarily during script execution.
 
 `[Elevated]` - This scripts are replacements for commands that would normally required admin rights.  Useful if you want to remove admin rights from users.
 
@@ -209,7 +209,7 @@ Quick speed test of a users internet connection.
 Search thru any given directory of scripts / text files for a particular key / string.
 
 ### Uptime 
-`[Automation]` `[First Aid]` `[Back-End]`
+`[Automation]` `[First Aid]`
 Displays the numbers of days since a system has been restarted with an option to restart
 
 ### ViewInventory 
@@ -217,7 +217,7 @@ Displays the numbers of days since a system has been restarted with an option to
 Displays a quick "snapshot" inventory of various items of a system (either local or JAMF inventory)
 
 ### ViewLogs 
-`[First Aid'
+`[First Aid]`
 Highly customizable log viewer, so users can send in emails of log files
 
 ### WallpaperPicker 
