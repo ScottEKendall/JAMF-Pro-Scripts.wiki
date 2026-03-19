@@ -153,6 +153,3 @@ The above example is taken from the DialogMsg script:
 
 ```SD_TIMER```: will default to 120 seconds if nothing is passed in
 
-If you find my work useful, please consider buying me a coffee to keep me writing more scripts!
-
-<a href="https://www.buymeacoffee.com/scottekendall" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
