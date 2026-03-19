@@ -137,7 +137,8 @@ Search thru all managed systems for JAMF Blueprint (DDM) installations, successe
 Set, View, or Clear the recovery key on a particular system.
 
 ### JAMFStaticGroupUtility
-View, Add or Delete JAMF static group members
+`[HelpDesk]` 
+View, Add or Delete JAMF static group members - IT Support staff cane move users into Static groups
 
 ### JAMFSystemUtilities 
 `[Server]`
@@ -153,7 +154,7 @@ Basically performs a "rename" on a local users account, but this performs a crea
 
 ### MigrationWizard 
 `[Elevated]` `[First Aid]`
-Think of this as the Apple Migration Wizard, but doesn't require admin rights to operate.  Very useful for migrating information between computers.
+Think of this as the Apple Migration Wizard, but doesn't require admin rights to operate.  Very useful for migrating files between computers.
 
 ### MountNetworkDrive 
 `[First Aid]` `[First Aid]`
