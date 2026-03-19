@@ -9,6 +9,8 @@ Several of my scripts are used for various purposes in my daily workflow.  I wil
 
 `[Automation]` - I have reoccurring tasks setup on my server on a weekly/monthly basis
 
+`[Back-End]` - This are scripts that are used on my server, not necessarily run by the user, but serve as notifications primary during script execution.
+
 `[Elevated]` - This scripts are replacements for commands that would normally required admin rights.  Useful if you want to remove admin rights from users.
 
 `[First Aid]` - General end users scripts that they can run own their own to help with common computer issues.
@@ -63,13 +65,16 @@ Verify presence of Microsoft WPJ (Workplace Join Key) in the user's Keychain.
 ### DialogIconCreater  
 Simple script allowing you to create custom icons (and overlay icons).  Multiple icon options are available (.app, SF Icons, built-in).
 
-### DialogInventory  
+### DialogInventory 
+`[Back-End]`
 Will display a GUI screen during JAMF recon commands so that the user can see some progress.
 
-### DialogMsg  
+### DialogMsg 
+`[Back-End]`
 Powerful Multilingual notification window with several customizable options.
 
-### DialogProgress  
+### DialogProgress 
+`[Back-End]` 
 Show a progress bar when deploying lengthy installs (such as Xcode or office), to give user feedback on progress.
 
 ### DiskUsage 
@@ -170,7 +175,7 @@ This will erase all evidence of Adobe apps from the system.  Useful for when Ado
 Presents the user with a notification of when their password is about to expire (less than two weeks) or a notification reminder when less than 7 days
 
 ### PPPC Nudge 
-`[Automation]`
+`[Automation]` `[Back-End]`
 Notification system to assist the end user on how to enable Privacy settings.
 
 ### ReadDDMSoftwareUpates
@@ -204,14 +209,15 @@ Quick speed test of a users internet connection.
 Search thru any given directory of scripts / text files for a particular key / string.
 
 ### Uptime 
-`[Automation]` `[First Aid]`
+`[Automation]` `[First Aid]` `[Back-End]`
 Displays the numbers of days since a system has been restarted with an option to restart
 
 ### ViewInventory 
-`[HelpDesk] - JAMF Inventory`
+`[HelpDesk] - JAMF Inventory` `[First Aid]`
 Displays a quick "snapshot" inventory of various items of a system (either local or JAMF inventory)
 
-### ViewLogs
+### ViewLogs 
+`[First Aid'
 Highly customizable log viewer, so users can send in emails of log files
 
 ### WallpaperPicker 
