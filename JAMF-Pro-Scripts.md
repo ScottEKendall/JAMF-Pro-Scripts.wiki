@@ -1,6 +1,4 @@
-# JAMF Pro Scripts #
-
-My goal for this repo is to provide a consistent user interface for all of my user base and also trying to provide necessary utilities for the users so they do not need local admin rights.  All of these script take advantage of Bart Reardon's excellent [SwiftDialog app](https://github.com/swiftDialog/swiftDialog).  Below is a simplified overview of each script:
+My goal for this repo is to provide a consistent user interface for all of my user base and also trying to provide necessary utilities for the users so they do not need local admin rights.  Some of there are used in my automation scripts on my server as well.  All of these script take advantage of Bart Reardon's excellent [SwiftDialog app](https://github.com/swiftDialog/swiftDialog).  Below is a simplified overview of each script:
 
 ***
 
