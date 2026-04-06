@@ -63,9 +63,23 @@ Here are a few examples that you can do with it:
     <key>BannerImage</key>
     <string>color=blue</string>
     <key>BannerSubtitle</key>
-    <string>Brought to you by your IT</string>
+    <string>Brought to you by your IT Department</string>
     <key>BannerPadding</key>
     <string>10</string>
     <key>TitleFontColor</key>
     <string>gray</string>
 ```
+<img alt="" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/ConfigurationFile-4.png" />
+
+```
+    <key>BannerImage</key>
+    <string>gradient=red,orange,yellow</string>
+    <key>BannerSubtitle</key>
+    <string>Brought to you by your IT Department</string>
+    <key>BannerPadding</key>
+    <string>10</string>
+    <key>TitleFontColor</key>
+    <string>white</string>
+```
+
+Make sure to check out the SWiftDialog wiki for more ideas!  https://beta.swiftdialog.app/reference/releasenotes/sd3-1-0/
