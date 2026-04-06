@@ -22,3 +22,13 @@ Some application defaults are stored in `/Library/Managed Preferences/com.giante
   </dict>
 </plist>
 ```
+
+With v3.1 of Swift dialog, Bart has come up with the following changes:
+
+* Customize Window Banner colors
+* Window Subtitles!
+* Customize banner images with gradients
+
+Here are a few examples that you can do with it:
+
+![](./
