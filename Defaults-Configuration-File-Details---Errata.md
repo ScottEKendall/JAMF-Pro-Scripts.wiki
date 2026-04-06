@@ -18,7 +18,7 @@ Some application defaults are stored in `/Library/Managed Preferences/com.giante
     <key>BannerPadding</key>
     <string>10</string>
     <key>TitleFontColor</key>
-     <string>white</string>
+    <string>white</string>
   </dict>
 </plist>
 ```
@@ -31,4 +31,41 @@ With v3.1 of Swift dialog, Bart has come up with the following changes:
 
 Here are a few examples that you can do with it:
 
-![](./
+<img alt="" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/ConfigurationFile-1.png" />
+
+```
+    <key>BannerImage</key>
+    <string>/SupportFiles/GE_SD_BannerImage.png</string>
+    <key>BannerSubtitle</key>
+    <string></string>
+    <key>BannerPadding</key>
+    <string>10</string>
+    <key>TitleFontColor</key>
+    <string>white</string>
+```
+
+<img alt="" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/ConfigurationFile-2.png" />
+
+```
+    <key>BannerImage</key>
+    <string>/SupportFiles/GE_SD_BannerImage.png</string>
+    <key>BannerSubtitle</key>
+    <string></string>
+    <key>BannerPadding</key>
+    <string>10</string>
+    <key>TitleFontColor</key>
+    <string>green</string>
+```
+
+<img alt="" src="https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/ConfigurationFile-3.png" />
+
+```
+    <key>BannerImage</key>
+    <string>color=blue</string>
+    <key>BannerSubtitle</key>
+    <string>Brought to you by your IT</string>
+    <key>BannerPadding</key>
+    <string>10</string>
+    <key>TitleFontColor</key>
+    <string>gray</string>
+```
