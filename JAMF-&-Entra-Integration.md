@@ -6,7 +6,7 @@
 * No Kerberos for offsite users
 
 
-This project started out with wanting to provide the users with the ability to be notified when their Network password is about to expire.  macOS does have the ability to report password expiration on the local account password (if one is setup with a Config Profile), but I wanted to base this off of the Entra server.
+This project started out with wanting to provide the users with the ability to be notified when their Network password is about to expire.  macOS does have the ability to report password expiration on the local account password , but I wanted to base this off of the Entra server just in case the password dates could differ...the Intune server is my "source of truth"
 
 This idea has grown to offer more than just passwords expiration now.  I have it set to:
 
