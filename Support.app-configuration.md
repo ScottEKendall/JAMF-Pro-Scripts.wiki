@@ -22,7 +22,8 @@ In our environment we use Entra / JAMF and no Kerberos.  What I was trying to ac
 
 1.  Use this script from my repo [found here](https://github.com/ScottEKendall/JAMF-Pro-System-Scripts/blob/main/Maintenance%20-%20InTune%20-%20Passwords.sh) and have it run Once a Day.  You will need to provide your Entra credentials for the script.
 
-![](./InTune_Password_Parms.png)
+![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/SupportApp/InTune_Password_Parms.png)
+
 
 2.  When that runs, it will update and/or create the .plist file and store it in the User's personal library  `~/Library/Application Support/<filename.plist>`. I do this location as I have multi-user macs in my environment.
 
@@ -71,7 +72,7 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
 
     2.   Since I also want to show this information to the end users, I use the Support.app utility and setup custom extensions for this app.  Here is what that screen looks like
 
-    ![](Support.app_Screenshot.png)
+![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/SupportApp/Support.app_Screenshot.png)
 
     and here is the Extension script to produce that output:
 
@@ -296,7 +297,7 @@ defaults write "$PREF_FILE" "${EXT_ID}_loading" -bool false
 
 Some sample output:
 
-![](IP_Adresses.png)
+![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/SupportApp/IP_Adresses.png)
 
 
 ## JAMF Checkin
