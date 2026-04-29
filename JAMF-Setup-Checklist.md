@@ -362,10 +362,9 @@ Inside of the Checklist app, I have a few other movies, they can be found here: 
 
 Apple Support New To Mac:
 
-https://www.youtube.com/watch?v=rqI6Nq9rJ74&t=19s
+https://www.youtube.com/watch?v=rqI6Nq9rJ74&t=19s. (too big to embed, so here is the direct link)
 
 Support.app demo:
-
 
 https://github.com/user-attachments/assets/8332ec8c-0c05-4caf-8d3e-e0f61538d90b
 
