@@ -21,7 +21,7 @@ Domain: ```com.jamf.setupchecklist```
 <plist version="1.0">
 <dict>
     <key>DEBUG</key>
-    <true/>
+    <false/>
 	<key>accentColor</key>
 	<string>##red</string>
 	<key>hideOtherApps</key>
