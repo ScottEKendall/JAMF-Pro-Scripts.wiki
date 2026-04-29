@@ -1,3 +1,5 @@
+## Introduction
+
 The JAMF Concepts team came up with this little gem called "Setup Checklist"  (https://github.com/Jamf-Concepts/setup-checklist).  Often times after an enrollment, you need to make sure that users are logged into specific apps, screen sharing is enabled, dock applications are installed, etc...That is what this program does for you, in a nicely formatted step-by-step GUI window.  Here is a sample of what you can do with it
 
 https://github.com/user-attachments/assets/2ec63c74-9665-4986-b633-7ac5c99e6ce1
@@ -7,6 +9,11 @@ Full details on how this application works can be found here: https://github.com
 For the recording above, I used the open source application called Recordly https://recordly.dev
 
 Learning how to use the JAMF Setup Checklist can be a little overwhelming as there are a lot of configuration options.  I have listed my Configuration Profile below for your reference:
+
+
+## Configuration Profile
+
+Domain: ```com.jamf.setupchecklist```
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -348,6 +355,8 @@ Learning how to use the JAMF Setup Checklist can be a little overwhelming as the
 </dict>
 </plist>
 ```
+
+## Videos & Links
 
 Inside of the Checklist app, I have a few other movies, they can be found here: https://github.com/ScottEKendall/JAMF-Pro-Scripts/tree/main/WikiPages/JAMF_CheckList.  I have also included the preview(s) below
 
