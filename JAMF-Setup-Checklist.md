@@ -116,6 +116,7 @@ Domain: ```com.jamf.setupchecklist```
             <array>
                 <string>com.jamf.selfserviceplus</string>
                 <string>com.apple.apps.launcher</string>
+                <string>com.apple.systempreferences</string>
                 <string>com.apple.Safari</string>
                 <string>com.microsoft.outlook</string>
                 <string>com.microsoft.teams2</string>
@@ -286,48 +287,36 @@ Domain: ```com.jamf.setupchecklist```
                 <string>Use our Support App to get help with your Mac.</string>
             </dict>
         </dict>
-		<dict>
-			<key>identifier</key>
-			<string>run-jamf-policies</string>
-			<key>kind</key>
-			<string>script</string>
-			<key>title</key>
-			<string>Finish Giant Eagle Setup</string>
+        <dict>
+            <key>buttonLabel</key>
+            <string>Open Self Service</string>
+            <key>icon</key>
+            <string>symbol:macbook.badge.checkmark</string>
+            <key>identifier</key>
+            <string>open-jamfrecon-selfservice</string>
+            <key>item</key>
+            <string>jamfselfservice://content?entity=policy&amp;id=66&amp;action=execute</string>
+            <key>kind</key>
+            <string>open</string>
             <key>message</key>
             <dict>
                 <key>en</key>
-                <string>Learn the basics to get started with your Mac—like using the trackpad, menu bar, and Control Center—while we complete the final Giant Eagle setup. This may take a few minutes as your Mac connects to the management server.</string>
+                <string>This step hands off to Self Service to run the Jamf inventory update policy and refresh the device information in our MDM.</string>
             </dict>
-			<key>icon</key>
-			<string>symbol:gearshape</string>
+            <key>title</key>
+            <dict>
+                <key>en</key>
+                <string>Update device information in Jamf</string>
+                <key>nl</key>
+                <string>Update toestel informatie in Jamf</string>
+            </dict>
+            <key>icon</key>
+            <string>symbol:gearshape</string>
             <key>iconColor</key>
             <string>##red</string>
-			<key>movie</key>
-			<string>/Library/Application Support/GiantEagle/Enrollment/NewToMac.mp4</string>
-			<key>buttonLabel</key>
-			<string>Run Final Setup</string>
-			<key>buttonScript</key>
-			<string>#!/bin/zsh
-                [[ ! -x /usr/local/bin/jamf ]] &amp;&amp; exit 1
-                TRIES=0
-                until /usr/local/bin/jamf checkJSSConnection &gt;/dev/null 2&gt;&amp;1 || [[ "$TRIES" -ge 12 ]]; do
-                    ((TRIES++))
-                    /bin/sleep 5
-                done
-                if ! /usr/local/bin/jamf checkJSSConnection &gt;/dev/null 2&gt;&amp;1; then
-                    exit 1
-                fi
-                /usr/local/bin/jamf policy
-                exit $?
-            </string>
-			<key>updateStatusScript</key>
-			<string>#!/bin/zsh
-                exit 0
-            </string>
-			<key>willContinueScript</key>
-			<string>#!/bin/zsh
-                exit 0
-            </string>
+            <key>movie</key>
+            <string>/Library/Application Support/GiantEagle/Enrollment/NewToMac.mp4</string>
+            <key>buttonLabel</key>
 		</dict>
         <dict>
             <key>identifier</key>
