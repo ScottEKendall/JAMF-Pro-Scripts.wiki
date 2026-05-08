@@ -114,7 +114,8 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
         /usr/local/bin/jamf policy -event password_expire
     else
         defaults write /Library/Preferences/nl.root3.support.plist "${extensionID}_alert" -bool false
-    fi```
+    fi
+```
 
 >IMPORTANT!  Do not use the $HOME variable to determine the user's home drive as this extension runs with elevated privleges, so it will return the wrong home drive if you use the $HOME variable.
 
@@ -206,7 +207,6 @@ defaults write "$PREF_FILE" "${EXT_ID}_loading" -bool false
 
 # display notification if alert is true (battery health is not good)
 [[ "$is_alert" == "true" ]] && /usr/local/bin/jamf policy -event battery_condition_fail
-
 ```
 
 ## Show Active IP Address
