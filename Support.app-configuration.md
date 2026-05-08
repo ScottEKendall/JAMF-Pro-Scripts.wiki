@@ -6,6 +6,7 @@ I make heavy use of the excellent Support.app [found here](https://github.com/ro
 - [Show Battery Info](#battery-info)
 - [Show Active IP address](#show-active-ip-address)
 - [JAMF checkin](#jamf-checkin)
+- [Using JAMF Policies](#jamf-policies)
 
 ## Password Age
 In our environment we use Entra / JAMF and no Kerberos.  What I was trying to accomplish for the end users is to give them some kind of idea of when their paswswords are about ready to expire.  There are couple of ways that you can do this:
@@ -109,6 +110,8 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
     # Trigger an orange warning notification for the user if their password is set to expire within 14 days
     if [[ $dayleft -le 14 ]]; then
         defaults write /Library/Preferences/nl.root3.support.plist "${extensionID}_alert" -bool true
+        # Execute the JAMF policy to trigger the notification for the user if their password is set to expire within 14 days
+        /usr/local/bin/jamf policy -event password_expire
     else
         defaults write /Library/Preferences/nl.root3.support.plist "${extensionID}_alert" -bool false
     fi```
@@ -200,6 +203,9 @@ defaults write "$PREF_FILE" "${EXT_ID}_alert" -bool "$is_alert"
 defaults write "$PREF_FILE" "${EXT_ID}" -string "${indicator}${retval}"
 defaults write "$PREF_FILE" "${EXT_ID}_symbol" -string "${symbol}"
 defaults write "$PREF_FILE" "${EXT_ID}_loading" -bool false
+
+# display notification if alert is true (battery health is not good)
+[[ "$is_alert" == "true" ]] && /usr/local/bin/jamf policy -event battery_condition_fail
 
 ```
 
@@ -402,3 +408,36 @@ defaults write "${preference_file_location}" "${extension_id}" -string "${final_
 # Stop spinning indicator
 defaults write "${preference_file_location}" "${extension_id}_loading" -bool false
 ```
+
+## JAMF Policies
+
+You can take advantage of the JAMF `policy -event <custom event>` to execute a task/script when specific conditions occur.  I will detail the example of my battery condition failure, but this can be applied on any support.app Extension that you create:
+
+1.  ### Create a JAMF policy 
+
+Create your standard JAMF policy, but make sure to put in a custom event keyword
+
+![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/Battery_Failure_Trigger.png?raw=true)
+
+>Take note of the event name...this is what you use in the Extensions script
+
+2.  ### JAMF Policy Script
+
+I have JAMF run one of my scripts that will notify the user of their battery failure. (Script can be found here: https://github.com/ScottEKendall/JAMF-Pro-Scripts/tree/main/BatteryInfo
+
+![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/Battery_Failure_Script.png?raw=true)
+
+3.  ### Extension Script Logic
+
+Once you have the JAMF policy created, you need to put the logic in your extensions script to have it call the JAMF policy
+
+```# display notification if alert is true (battery health is not good)
+[[ "$is_alert" == "true" ]] && /usr/local/bin/jamf policy -event battery_condition_fail
+```
+
+> Note the event name needs to match your policy trigger
+
+With this example above, when the user activates the support.app, the JAMF policy will only run if the battery condition shows failure
+
+
+
