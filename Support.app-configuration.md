@@ -115,7 +115,6 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
     else
         defaults write /Library/Preferences/nl.root3.support.plist "${extensionID}_alert" -bool false
     fi
-```
 
 >IMPORTANT!  Do not use the $HOME variable to determine the user's home drive as this extension runs with elevated privleges, so it will return the wrong home drive if you use the $HOME variable.
 
