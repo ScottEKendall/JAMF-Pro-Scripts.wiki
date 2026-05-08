@@ -75,9 +75,9 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
 
 ![](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/WikiPages/SupportApp/Support.app_Screenshot.png)
 
-    and here is the Extension script to produce that output:
-
-    ```
+and here is the Extension script to produce that output:
+ 
+```
     #!/bin/zsh
     # Support App Extension - Show Password Age
     #
@@ -115,7 +115,7 @@ LastPasswordChange=$(defaults read "$plistFile" "PasswordLastChanged")
     else
         defaults write /Library/Preferences/nl.root3.support.plist "${extensionID}_alert" -bool false
     fi
-
+```
 >IMPORTANT!  Do not use the $HOME variable to determine the user's home drive as this extension runs with elevated privleges, so it will return the wrong home drive if you use the $HOME variable.
 
 I also like the fact that I can set an "alert" symbol" when the user's password is within the 14 day limit, so not only do they see the symbol in their menubar, but they also get a dialog prompt showing what to do to change it as well
