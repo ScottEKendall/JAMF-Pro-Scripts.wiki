@@ -20,6 +20,7 @@ Domain: ```com.jamf.setupchecklist```
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <!-- General configuration -->
     <key>DEBUG</key>
     <false/>
 	<key>accentColor</key>
@@ -36,6 +37,7 @@ Domain: ```com.jamf.setupchecklist```
 	<true/>
 	<key>steps</key>
     <array>
+        <!-- Welcome step -->
         <dict>
             <key>identifier</key>
             <string>welcome-message</string>
@@ -58,6 +60,32 @@ Domain: ```com.jamf.setupchecklist```
                 <string>Just a few more steps to configure your new Mac.</string>
             </dict>
         </dict>
+        <!-- Device Compliance step -->
+        <!-- Device Compliance registration happens silently and Company Portal is enabled as an Autofill Extension -->
+        <dict>
+            <key>title</key>
+            <string>Register for Platform SSO</string>
+            <key>message</key>
+            <string>Platform SSO allows your computer to sync its password to your organizational account, and enables sign-ins across most of our platforms.</string>
+            <key>kind</key>
+            <string>script</string>
+            <key>identifier</key>
+            <string>script-psso</string>
+            <key>icon</key>
+            <string>/Applications/Company Portal.app</string>
+            <key>buttonLabel</key>
+            <string>Register for PSSO</string>
+            <key>windowPosition</key>
+            <string>left</string>
+            <key>openAutomatically</key>
+            <true/>
+            <key>buttonScript</key>
+            <string>if [[ $(/Library/Application\ Support/JAMF/Jamf.app/Contents/MacOS/Jamf\ Conditional\ Access.app/Contents/MacOS/Jamf\ Conditional\ Access gatherAADInfo | grep -c "AAD ID acquired") == 1 ]]; then touch /Users/Shared/.compliance; pluginkit -e use -i com.microsoft.CompanyPortalMac.Mac-Autofill-Extension; else open -a "Company Portal"; fi</string>
+            <key>updateStatusScript</key>
+            <string>if [[ -f /Users/Shared/.compliance ]]; then exit 0; else exit 1; fi</string>
+            <key>prepareScript</key>
+            <string>if [[ -f /Users/Shared/.compliance ]]; then setupchecklist status script-compliance completed; fi</string>
+        </dict>
         <dict>
             <key>identifier</key>
             <string>script-companyportal</string>
@@ -70,7 +98,7 @@ Domain: ```com.jamf.setupchecklist```
             <key>actionButtonLabel</key>
             <string>Register</string>
             <key>actionButtonScript</key>
-            <string>/usr/local/jamf/bin/jamfAAD registerWithIntune</string>
+            <string>/Library/Application\ Support/JAMF/Jamf.app/Contents/MacOS/Jamf\ Conditional\ Access.app/Contents/MacOS/Jamf\ Conditional\ Access registerWithIntune</string>
             <key>title</key>
             <dict>
                 <key>en</key>
@@ -83,7 +111,8 @@ Domain: ```com.jamf.setupchecklist```
             </dict>
             <key>updateStatusScript</key>
             <string>defaults read com.microsoft.CompanyPortalMac "com.microsoft.intune.connectivityCheck.lastHeartbeatTime" 2&gt;/dev/null | grep -c "+"</string>
-            </dict>
+        </dict>
+        <!-- Wallpaper step -->
         <dict>
             <key>identifier</key>
             <string>wallpaper</string>
@@ -106,6 +135,7 @@ Domain: ```com.jamf.setupchecklist```
                 <string>Please choose a background from our list of wallpapers. You can always change it later</string>
             </dict>
         </dict>
+        <!-- Dock step -->
         <dict>
             <key>dockAction</key>
             <array>
@@ -133,6 +163,7 @@ Domain: ```com.jamf.setupchecklist```
             <key>message</key>
             <string>For convienient access, we recommend adding these apps and items to your Dock.</string>
         </dict>
+        <!-- Open Outlook step -->
         <dict>
             <key>identifier</key>
             <string>open-outlook</string>
@@ -151,6 +182,7 @@ Domain: ```com.jamf.setupchecklist```
                 <string>Outlook is a comprehensive personal information manager that integrates email, calendaring, task management, and contact organization.  Sign in with your Giant Eagle credentials when prompted.</string>
             </dict>
         </dict>
+        <!-- Default mail step -->
         <dict>
             <key>identifier</key>
             <string>default-app-mail</string>
@@ -177,6 +209,32 @@ Domain: ```com.jamf.setupchecklist```
             <key>urlScheme</key>
             <string>mailto</string>
         </dict>
+        <!-- Teams Screen Recording configuration step -->
+        <dict>
+            <key>bundle-id</key>
+            <array>
+                <string>com.microsoft.teams2</string>
+            </array>
+            <key>icon</key>
+            <string>symbol:rectangle.on.rectangle.angled</string>
+            <key>iconColor</key>
+            <string>##red</string>
+            <key>movie</key>
+            <string>/Library/Application Support/GiantEagle/Enrollment/Security_Privacy.mp4</string>
+            <key>identifier</key>
+            <string>screensharing</string>
+            <key>kind</key>
+            <string>screensharing</string>
+            <key>message</key>
+            <string>Enable Screen &amp; System Audio Recording for Microsoft Teams</string>
+            <key>openAutomatically</key>
+            <true/>
+            <key>title</key>
+            <string>Configure Screen Sharing</string>
+            <key>windowPosition</key>
+            <string>right</string>
+        </dict>
+        <!-- Open Teams step -->
         <dict>
             <key>identifier</key>
             <string>open-teams</string>
@@ -198,10 +256,10 @@ Domain: ```com.jamf.setupchecklist```
                 <key>en</key>
                 <string>Teams is a cloud-based collaboration platform that centralizes chat, video meetings, and file sharing into a single workspace.  Click on your profile name to sign in.</string>
             </dict>
-            /usr/bin/plutil -extract "AccountInfo_Business1.UserEmail" raw ~/Library/Group\ Containers/UBF8T346G9.OneDriveStandaloneSuite/Library/Preferences/UBF8T346G9.OneDriveStandaloneSuite.plist | grep -c "@"
             <key>updateStatusScript</key>
-            <string>/usr/bin/plutil -extract "MCMMetadataInfo.SandboxProfileDataValidationInfo.Parameters._USER" raw "~/Library/Containers/com.microsoft.teams2/.com.apple.containermanagerd.metadata.plist" | grep -c "$USER"</string>
+            <string>/usr/bin/plutil -extract "MCMMetadataInfo.SandboxProfileDataValidationInfo.Parameters._USER" raw "$HOME/Library/Containers/com.microsoft.teams2/.com.apple.containermanagerd.metadata.plist" | grep -c "$USER"</string>
         </dict>
+        <!-- Open OneDrive step -->
         <dict>
             <key>identifier</key>
             <string>open-onedrive</string>
@@ -241,30 +299,8 @@ Domain: ```com.jamf.setupchecklist```
             <key>updateStatusScript</key>
             <string>/usr/bin/plutil -extract "AccountInfo_Business1" raw ~/Library/Group\ Containers/UBF8T346G9.OneDriveStandaloneSuite/Library/Preferences/UBF8T346G9.OneDriveStandaloneSuite.plist | grep -c "LastKFMOptInTime"</string>
         </dict>
-        <dict>
-            <key>bundle-id</key>
-            <array>
-                <string>com.microsoft.teams2</string>
-            </array>
-            <key>icon</key>
-            <string>symbol:rectangle.on.rectangle.angled</string>
-            <key>iconColor</key>
-            <string>##red</string>
-            <key>movie</key>
-            <string>/Library/Application Support/GiantEagle/Enrollment/Security_Privacy.mp4</string>
-            <key>identifier</key>
-            <string>screensharing</string>
-            <key>kind</key>
-            <string>screensharing</string>
-            <key>message</key>
-            <string>Enable Screen &amp; System Audio Recording for Microsoft Teams</string>
-            <key>openAutomatically</key>
-            <true/>
-            <key>title</key>
-            <string>Configure Screen Sharing</string>
-            <key>windowPosition</key>
-            <string>right</string>
-        </dict>
+        <!-- Get help step -->
+        <!-- This step only shows the Support App recording. -->
         <dict>
             <key>identifier</key>
             <string>gethelp-message</string>
@@ -287,6 +323,7 @@ Domain: ```com.jamf.setupchecklist```
                 <string>Use our Support App to get help with your Mac.</string>
             </dict>
         </dict>
+        <!-- This step only shows the New to Mac video. Opens Self Service and runs a Send Inventory. -->
         <dict>
             <key>buttonLabel</key>
             <string>Open Self Service</string>
@@ -318,6 +355,7 @@ Domain: ```com.jamf.setupchecklist```
             <string>/Library/Application Support/GiantEagle/Enrollment/NewToMac.mp4</string>
             <key>buttonLabel</key>
 		</dict>
+        <!-- Thank you step -->
         <dict>
             <key>identifier</key>
             <string>thankyou-message</string>            
@@ -340,6 +378,7 @@ Domain: ```com.jamf.setupchecklist```
                 <string>The configuration is complete, enjoy your Mac!</string>
             </dict>
         </dict>
+        <!-- end of steps-->
     </array>
 </dict>
 </plist>
