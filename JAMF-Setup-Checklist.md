@@ -2,7 +2,7 @@
 
 The JAMF Concepts team came up with this little gem called "Setup Checklist"  (https://github.com/Jamf-Concepts/setup-checklist).  Often times after an enrollment, you need to make sure that users are logged into specific apps, screen sharing is enabled, dock applications are installed, etc...That is what this program does for you, in a nicely formatted step-by-step GUI window.  Here is a sample of what you can do with it
 
-https://github.com/user-attachments/assets/2ec63c74-9665-4986-b633-7ac5c99e6ce1
+https://github.com/user-attachments/assets/0b9572f4-1f87-461a-bd92-0a8b35e193c6
 
 Full details on how this application works can be found here: https://github.com/Jamf-Concepts/setup-checklist
 
