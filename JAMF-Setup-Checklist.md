@@ -25,21 +25,21 @@ Domain: ```com.jamf.setupchecklist```
     <!-- General configuration -->
     <key>DEBUG</key>
     <false/>
-         <key>openWhenFinished</key>
-         <string>com.apple.safari</string>
-	<key>accentColor</key>
-	<string>##red</string>
-	<key>hideOtherApps</key>
-	<false/>
-	<key>icon</key>
-	<string>/Library/Application Support/GiantEagle/Enrollment/GE_Icon.png</string>
+    <key>openWhenFinished</key>
+    <string>com.apple.safari</string>
+    <key>accentColor</key>
+    <string>##red</string>
+    <key>hideOtherApps</key>
+    <false/>
+    <key>icon</key>
+    <string>/Library/Application Support/GiantEagle/Enrollment/GE_Icon.png</string>
     <key>title</key>
     <string>Enrollment Checklist</string>
-	<key>message</key>
-	<string>Let&apos;s finish setting up your new Mac!</string>
-	<key>showIconInDock</key>
-	<true/>
-	<key>steps</key>
+    <key>message</key>
+    <string>Let&apos;s finish setting up your new Mac!</string>
+    <key>showIconInDock</key>
+    <true/>
+    <key>steps</key>
     <array>
         <!-- Welcome step -->
         <dict>
