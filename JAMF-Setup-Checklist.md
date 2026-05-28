@@ -25,19 +25,21 @@ Domain: ```com.jamf.setupchecklist```
     <!-- General configuration -->
     <key>DEBUG</key>
     <false/>
-    <key>accentColor</key>
-    <string>##red</string>
-    <key>hideOtherApps</key>
-    <false/>
-    <key>icon</key>
-    <string>/Library/Application Support/GiantEagle/Enrollment/GE_Icon.png</string>
+         <key>openWhenFinished</key>
+         <string>com.apple.safari</string>
+	<key>accentColor</key>
+	<string>##red</string>
+	<key>hideOtherApps</key>
+	<false/>
+	<key>icon</key>
+	<string>/Library/Application Support/GiantEagle/Enrollment/GE_Icon.png</string>
     <key>title</key>
     <string>Enrollment Checklist</string>
-    <key>message</key>
-    <string>Let&apos;s finish setting up your new Mac!</string>
-    <key>showIconInDock</key>
-    <true/>
-    <key>steps</key>
+	<key>message</key>
+	<string>Let&apos;s finish setting up your new Mac!</string>
+	<key>showIconInDock</key>
+	<true/>
+	<key>steps</key>
     <array>
         <!-- Welcome step -->
         <dict>
@@ -267,8 +269,8 @@ Domain: ```com.jamf.setupchecklist```
             <string>open-onedrive</string>
             <key>item</key>
             <string>/Applications/OneDrive.app</string>
-            <key>image</key>
-            <string>/Applications/OneDrive.app</string>
+			<key>image</key>
+			<string>/Applications/OneDrive.app</string>
             <key>kind</key>
             <string>script</string>
             <key>title</key>
@@ -299,7 +301,7 @@ Domain: ```com.jamf.setupchecklist```
                 exit 0
             </string>
             <key>updateStatusScript</key>
-            <string>/usr/bin/plutil -extract "AccountInfo_Business1" raw ~/Library/Group\ Containers/UBF8T346G9.OneDriveStandaloneSuite/Library/Preferences/UBF8T346G9.OneDriveStandaloneSuite.plist | grep -c "LastKFMOptInTime"</string>
+            <string>/usr/libexec/PlistBuddy -c "Print AccountInfo_Business1:UserEmail" ~/Library/Group\ Containers/UBF8T346G9.OneDriveStandaloneSuite/Library/Preferences/UBF8T346G9.OneDriveStandaloneSuite.plist</string>
         </dict>
         <!-- Get help step -->
         <!-- This step only shows the Support App recording. -->
@@ -356,7 +358,7 @@ Domain: ```com.jamf.setupchecklist```
             <key>movie</key>
             <string>/Library/Application Support/GiantEagle/Enrollment/NewToMac.mp4</string>
             <key>buttonLabel</key>
-        </dict>
+		</dict>
         <!-- Thank you step -->
         <dict>
             <key>identifier</key>
