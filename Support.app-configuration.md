@@ -135,77 +135,127 @@ These scripts can all be found [here](https://github.com/ScottEKendall/JAMF-Pro-
 For laptops, I have the support.app extensin to show the battery level.  I also show an alert if the threshold is below 80% capacity.  Here is the code for that:
 ```
 #!/bin/zsh
-
+#
 # Support App Extension - Show Battery Health & Charge-based Icon
-#set -x
+#
+# by: Scott Kendall (@ScottKendall on Slack)
+#
+# Written: 05/15/26
+# Last updated: 06/29/26
 
-# --- Configuration ---
-readonly PREF_FILE="/Library/Preferences/nl.root3.support.plist"
-readonly EXT_ID="BatteryHealth"
-readonly COLOR_INDICATORS="true"
+# This Support App Extension retrieves the battery health and current charge percentage of a MacBook and displays it in the Support App. 
+# It also changes the icon based on the current charge percentage and will trigger an alert if the battery health is not normal or if the maximum capacity is below 80%.
 
-# Variables to be written to defaults
-typeset -g symbol="battery.100"
-typeset -g retval=""
-typeset -g is_alert=false
+# Location of the Support App preference plist where we will write the password age and days left until expiration
+supportAppDir="/Library/Preferences/nl.root3.support.plist"
 
-function get_battery_info() {
-    # 1. Check if it's a laptop
-    if [[ ! "$(system_profiler SPHardwareDataType | grep "Model Name:" | cut -d ' ' -f 9)" =~ "Book" ]]; then
+# support.app Extension ID...this MUST match the extension ID you set in the button
+extensionID="BatteryHealth"
+
+# Show an alert if battery health is not normal or if maximum capacity is below 80%
+showAlert=true
+
+# Set to true to enable color indicators (red/green circles) for good/bad battery health
+colorIndicator="true"
+
+# Set the color circle emojis based on the colorIndicator variable. If color indicators are enabled, we will use green and red circles to indicate good or bad battery health. 
+# If disabled, we will just use text with no emojis.
+if [[ "$colorIndicator" == "true" ]]; then
+    greenCircle="🟢 " yellowCircle="🟡 " redCircle="🔴 "
+else
+    greenCircle="" yellowCircle="" redCircle=""
+fi
+
+declare -g retval=""
+declare -g symbol=""
+declare -g maxCapacity=100
+local isAlert="false"
+
+function getBatteryHealth() {
+
+
+    # 1. Check if it's a laptop by checking if battery registry data exists
+    modelName=$(system_profiler SPHardwareDataType 2>/dev/null | awk -F': ' '/Model Name/ {print $2}')
+    if [[ $modelName != MacBook* ]]; then
         retval="Not A Laptop"
         symbol="desktopcomputer"
         return
     fi
 
-    # 2. Get Current Charge Percentage (for the Icon)
-    local current_charge=$(pmset -g batt | awk -F'[\t%]' '/InternalBattery/ {print $2}')
-    [[ -z "$current_charge" ]] && current_charge=100
-
-    # Map charge to SF Symbols
-    if (( current_charge > 87 )); then symbol="battery.100"
-    elif (( current_charge > 62 )); then symbol="battery.75"
-    elif (( current_charge > 37 )); then symbol="battery.50"
-    elif (( current_charge > 12 )); then symbol="battery.25"
-    else symbol="battery.0"; fi
-
-    # 3. Get Health/Condition logic
-    local arch=$(arch)
-    local health_cond=$(system_profiler SPPowerDataType | awk -F': ' '/Condition/ {print $2}' | xargs)
-    local max_cap="100"
-
-    if [[ "$arch" == "arm64" ]]; then
-        max_cap=$(system_profiler SPPowerDataType | awk -F': ' '/Maximum Capacity/ {print $2}' | tr -d '% ' )
-        retval="$health_cond ($max_cap%)"
-    else
-        retval="$health_cond"
+    # 2. Fast extraction of current charge using ioreg
+    powerData=$(ioreg -n AppleSmartBattery -r 2>/dev/null)
+    local currentCharge=100
+    if [[ "$powerData" =~ '"CurrentCapacity" = ([0-9]+)' ]]; then
+        currentCharge=${match[1]}
     fi
 
-    # 4. Set Alert if Health is bad or Capacity < 80%
-    if [[ "$health_cond" != "Normal" || "$max_cap" -lt 80 ]]; then
-        is_alert=true
+    # 3. Map charge to SF Symbols 
+    symbol="battery.0"
+    if   (( currentCharge > 74 )); then symbol="battery.100"
+    elif (( currentCharge > 49 )); then symbol="battery.75"
+    elif (( currentCharge > 24 )); then symbol="battery.50"
+    elif (( currentCharge >= 0 )); then symbol="battery.25"
+    fi
+
+    # 4. Extract Health Condition using Zsh native regex (No grep/awk/xargs needed)
+    HealthCondition="Normal"
+    if [[ "$powerData" =~ '"PermanentFailureStatus" = ([0-9]+)' && "${match[1]}" != "0" ]]; then
+        HealthCondition="Service Battery"
+    fi
+
+    # 5. Check architecture natively using Zsh parameters
+
+    if [[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" == "1" ]]; then
+        # Apple Silicon: Calculate Maximum Capacity (State of Health)
+        # Formula: (AppleRawMaxCapacity / DesignCapacity) * 100
+        
+        [[ "$powerData" =~ '"AppleRawMaxCapacity" = ([0-9]+)' ]] && rawMax=${match[1]}
+        [[ "$powerData" =~ '"DesignCapacity" = ([0-9]+)' ]] && designCap=${match[1]}
+
+        if [[ -n "$rawMax" && -n "$designCap" ]]; then
+            (( maxCapacity = (rawMax * 100) / designCap ))
+        fi
+
+        # Determine color circle based on maximum capacity calculations
+        if   (( maxCapacity > 89 )); then retval=$greenCircle
+        elif (( maxCapacity > 79 )); then retval=$yellowCircle
+        else                              retval=$redCircle
+        fi
+        retval+="${HealthCondition}\n(Capacity: ${maxCapacity}%)"
+    else
+        # Intel Mac default fallback
+        retval="${greenCircle}${HealthCondition}\n"
     fi
 }
 
-# --- Execution ---
-defaults write "$PREF_FILE" "${EXT_ID}_loading" -bool true
-sleep 0.25
 
-get_battery_info
+# Set the loading key to true to trigger the loading animation in the Support App while we retrieve the battery information
+defaults write "$supportAppDir" "${extensionID}_loading" -bool true
+sleep .25
 
-# Apply color circles
-local indicator=""
-if [[ "$COLOR_INDICATORS" == "true" ]]; then
-    [[ "$is_alert" == "true" ]] && indicator="🔴 " || indicator="🟢 "
+getBatteryHealth
+
+# Set the alert key to true if battery health is not normal or if maximum capacity is below 80%
+
+if [[ "$showAlert" == "true" ]]; then
+    if [[ "$retval" == "Not A Laptop" ]]; then
+        isAlert="false"
+    elif [[ "$retval" != *"Normal"* ]] || (( maxCapacity < 80 )); then
+        isAlert="true"
+    fi
 fi
 
-# Final Writes
-defaults write "$PREF_FILE" "${EXT_ID}_alert" -bool "$is_alert"
-defaults write "$PREF_FILE" "${EXT_ID}" -string "${indicator}${retval}"
-defaults write "$PREF_FILE" "${EXT_ID}_symbol" -string "${symbol}"
-defaults write "$PREF_FILE" "${EXT_ID}_loading" -bool false
+# Write output to Support App preference plist
+defaults write "$supportAppDir" "${extensionID}_alert" -bool "$isAlert"
 
-# display notification if alert is true (battery health is not good)
-[[ "$is_alert" == "true" ]] && /usr/local/bin/jamf policy -event battery_condition_fail
+# Write the text output to Support App preference plist
+defaults write "$supportAppDir" "${extensionID}" -string "${retval}"
+
+# Show battery icon based on current charge percentage
+defaults write "$supportAppDir" "${extensionID}_symbol" -string "${symbol}"
+
+# turn off loading animation
+defaults write "$supportAppDir" "${extensionID}_loading" -bool false
 ```
 
 ## Show Active IP Address
