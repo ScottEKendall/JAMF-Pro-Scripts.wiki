@@ -1,4 +1,4 @@
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/LICENSE) ![](https://img.shields.io/badge/macOS-15+-red) ![](https://img.shields.io/badge/buy%20me%20a%20coffee-gold)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/ScottEKendall/JAMF-Pro-Scripts/blob/main/LICENSE) ![](https://img.shields.io/badge/macOS-15+-red) ![](https://img.shields.io/badge/buy%20me%20a%20coffee-gold)![](https://img.shields.io/badge/SwiftDialog-3.1.0+-green)
 # General Overview & Setup
 
 All of my scripts use a common "header" section, that do not require many changes between scripts.  I do use config profiles to read in some "common" items such as my window banner and support file location.
