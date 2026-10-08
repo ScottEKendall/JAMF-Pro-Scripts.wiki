@@ -4,9 +4,7 @@ The below info should let zScaler auto-enroll users so they do not have to type 
 * during the "auto login", it does flash the UI on the screen, but it goes away after login...Bad UI design, but at least it accomplishes the task.
 * use the domain: **com.zscaler.installparms**
 
-`
-PLIST for your reference
-
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 
@@ -19,7 +17,7 @@ PLIST for your reference
             <key>cloudName</key>
             <string>zscalerthree</string>
             <key>policyToken</key>
-            <string>[YOUR COMPANY ZSCALER TOKEN</string>
+            <string>[YOUR COMPANY ZSCALER TOKEN]</string>
             <key>userName</key>
             <string></string>
             <key>externalRedirect</key>
@@ -27,7 +25,7 @@ PLIST for your reference
             <key>strictEnforcement</key>
             <string>0</string>
             <key>userDomain</key>
-            <string>[COMPANY DOMAIN]</string>
+            <string>[COMPANY DOMAIN ie: apple.com]</string>
             <key>launchTray</key>
             <string>1</string>
             <key>enableFips</key>
@@ -35,6 +33,6 @@ PLIST for your reference
         </dict>
     </dict>
 </plist>
-`
+```
 
 
