@@ -1,233 +1,219 @@
-My goal for this repo is to provide a consistent user interface for all of my user base and also trying to provide necessary utilities for the users so they do not need local admin rights.  Some of there are used in my automation scripts on my server as well.  All of these script take advantage of Bart Reardon's excellent [SwiftDialog app](https://github.com/swiftDialog/swiftDialog).  Below is a simplified overview of each script:
+# JAMF Pro Scripts
+
+A categorized collection of macOS administration, remediation, inventory, migration, and Jamf Pro API tools. Many projects use SwiftDialog to provide a polished graphical workflow for administrators and end users.
+
+> Some projects fit more than one category. They are listed under the category that best represents their primary use.
+
+## Script Categories
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 👤 End User & Self Service
+
+User-facing tools, notifications, guided fixes, and Self Service workflows.
+
+- [Adobe License Transfer](../tree/main/AdobeLicenseTransfer)
+- [Clear Browser Cache](../tree/main/ClearBrowserCache)
+- [Delete Printers](../tree/main/DeletePrinters)
+- [Dialog Message](../tree/main/DialogMsg)
+- [Dialog Progress](../tree/main/DialogProgress)
+- [Force Platform SSO](../tree/main/ForcePlatformSSO)
+- [Mount Network Drive](../tree/main/MountNetworkDrive)
+- [Password Expiration](../tree/main/PasswordExpire)
+- [Reset Keychain](../tree/main/ResetKeychain)
+- [Restart Zscaler](../tree/main/RestartzScaler)
+- [Set Default Apps](../tree/main/SetDefaultApps)
+- [Speed Test](../tree/main/SpeedTest)
+- [Wallpaper Picker](../tree/main/WallpaperPicker)
+- [What's My IP](../tree/main/WhatsMyIP)
+
+</td>
+<td width="33%" valign="top">
+
+### 🩹 First Aid & Remediation
+
+Repair, cleanup, recovery, and common troubleshooting workflows.
+
+- [App Delete](../tree/main/AppDelete)
+- [Change FileVault Key](../tree/main/ChangeFVKey)
+- [Delete Expired Certificates](../tree/main/DeleteExpiredCerts)
+- [Escrow Bootstrap Token](../tree/main/EscrowBootStrap)
+- [Fix Profile Owner](../tree/main/FixProfileOwner)
+- [Grant Secure Token](../tree/main/GrantSecureToken)
+- [Low Disk Space](../tree/main/LowDiskSpace)
+- [Nuke Adobe Creative Cloud](../tree/main/NukeAdobeCC)
+- [Nuke Microsoft Office](../tree/main/NukeOffice)
+- [PPPC Nudge](../tree/main/PPPCNudge)
+- [Remove Adobe Apps](../tree/main/RemoveAdobeApps)
+- [SSO Remediation](../tree/main/SSORemediation)
+- [Windows Filename Fix](../tree/main/WindowsFileNameFix)
+
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Security, Identity & Compliance
+
+FileVault, secure token, SSO, compliance, certificate, and security tools.
+
+- [Change FileVault Key](../tree/main/ChangeFVKey)
+- [Device Compliance](../tree/main/DeviceCompliance)
+- [Entra ID Registration](../tree/main/EntraIDRegistration)
+- [Escrow Bootstrap Token](../tree/main/EscrowBootStrap)
+- [Force Platform SSO](../tree/main/ForcePlatformSSO)
+- [Grant Secure Token](../tree/main/GrantSecureToken)
+- [Inspect CrowdStrike](../tree/main/InspectCrowdstrike)
+- [JAMF Recovery Lock](../tree/main/JAMFRecoveryLock)
+- [JAMF Retrieve FileVault](../tree/main/JAMFRetrieveFV)
+- [Password Expiration](../tree/main/PasswordExpire)
+- [SSO Remediation](../tree/main/SSORemediation)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+### ⚙️ Jamf Pro Administration
+
+API-driven administration, backup, reporting, search, and device-management tools.
+
+- [JAMF Backup Email Address](../tree/main/JAMFBackupEmailAddress)
+- [JAMF Backup Self Service Icons](../tree/main/JAMFBackupSSIcons)
+- [JAMF Backup Scripts](../tree/main/JAMFBackupScripts)
+- [JAMF Binary Redeploy](../tree/main/JAMFBinaryRedeploy)
+- [JAMF Branding Manager](../tree/main/JAMFBrandingManager)
+- [JAMF Clear Failed MDM](../tree/main/JAMFClearFailedMDM)
+- [JAMF Config Profile Search](../tree/main/JAMFConfigProfileSearch)
+- [JAMF Get DDM Info](../tree/main/JAMFGetDDMInfo)
+- [JAMF Recovery Lock](../tree/main/JAMFRecoveryLock)
+- [JAMF Retrieve Expiration Dates](../tree/main/JAMFRetrieveExpireDates)
+- [JAMF Retrieve FileVault](../tree/main/JAMFRetrieveFV)
+- [JAMF Static Group Utility](../tree/main/JAMFStaticGroupUtility)
+- [JAMF System Utilities](../tree/main/JAMFSystemUtilities)
+
+</td>
+<td width="33%" valign="top">
+
+### 🔎 Inventory & Diagnostics
+
+Device inventory, health, status, logs, networking, and troubleshooting data.
+
+- [Architecture Scan](../tree/main/ArchitectureScan)
+- [Battery Info](../tree/main/BatteryInfo)
+- [Device Compliance](../tree/main/DeviceCompliance)
+- [Dialog Inventory](../tree/main/DialogInventory)
+- [Disk Usage](../tree/main/DiskUsage)
+- [Inspect CrowdStrike](../tree/main/InspectCrowdstrike)
+- [Read DDM Software Update](../tree/main/ReadDDMSoftwareUpdate)
+- [Speed Test](../tree/main/SpeedTest)
+- [UpTime](../tree/main/UpTime)
+- [View Inventory](../tree/main/ViewInventory)
+- [View Logs](../tree/main/ViewLogs)
+- [What's My IP](../tree/main/WhatsMyIP)
+
+</td>
+<td width="33%" valign="top">
 
-***
+### 🚚 Migration & Provisioning
 
-### Script categorization 
+Account migration, device setup, shared Mac, and data-movement workflows.
 
-Several of my scripts are used for various purposes in my daily workflow.  I will have each script marked with what it is used for next to their names.  Right now, this is broken down into these areas:
+- [Entra ID Registration](../tree/main/EntraIDRegistration)
+- [Migrate User Account](../tree/main/MigrateUserAccount)
+- [Migration Wizard](../tree/main/MigrationWizard)
+- [Move Desktop and Documents](../tree/main/MoveDesktopDocs)
+- [Multi-User Macs](../tree/main/Multi-User%20Macs)
+- [Set Default Apps](../tree/main/SetDefaultApps)
 
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-`[Automation]` - I have reoccurring tasks setup on my server on a weekly/monthly basis
+### 📦 Application Management
 
-`[Back-End]` - This are scripts that are used on my server, not necessarily run by the user, but serve as notifications primarily during script execution.
+Install, remove, inspect, and manage applications and packages.
 
-`[Elevated]` - This scripts are replacements for commands that would normally required admin rights.  Useful if you want to remove admin rights from users.
+- [Adobe Detect Multiple](../tree/main/AdobeDetectMultiple)
+- [Adobe License Transfer](../tree/main/AdobeLicenseTransfer)
+- [App Delete](../tree/main/AppDelete)
+- [Brew Package Removal](../tree/main/BrewPkgRemoval)
+- [Nuke Adobe Creative Cloud](../tree/main/NukeAdobeCC)
+- [Nuke Microsoft Office](../tree/main/NukeOffice)
+- [Remove Adobe Apps](../tree/main/RemoveAdobeApps)
+- [Set Default Apps](../tree/main/SetDefaultApps)
 
-`[First Aid]` - General end users scripts that they can run own their own to help with common computer issues.
+</td>
+<td width="33%" valign="top">
 
-`[HelpDesk]` - Scripts that can be used by your IT support staff to help end users
+### 🧰 Admin & Developer Utilities
 
-`[Managed]` - I put these in Self Service and have the users run under supervision.  Makes admin duties easier.  Scope only as necessary to end-users
+Tools for administrators, script authors, packaging, and SwiftDialog development.
 
-`[Server]` - Admin level - needs access to the server
+- [Dialog Icon Creator](../tree/main/DialogIconCreator)
+- [Get Bundle ID](../tree/main/GetBundleID)
+- [Text File Search](../tree/main/TextFileSearch)
+- [Default Postflight Script](../blob/main/Default_post.sh)
+- [Main Library](../blob/main/MainLibrary.sh)
+- [Wiki Assets](../tree/main/WikiPages)
 
-***
+</td>
+<td width="33%" valign="top">
 
-### Adobe Detect Multiple 
-`[Automation]` `[First Aid]`
-If you have multiple version of Adobe apps on your systems, this will scan your system for ALL versions of all Adobe apps and show you what is installed.
+### 🎨 SwiftDialog Examples
 
-### Adobe License Transfer 
-`[HelpDesk]` `[First Aid]`
-In our environment we have multi-user Macs and sometimes we need to transfer licenses from person to person.  
+Reusable examples that demonstrate messages, progress, inventory, icons, and branded workflows.
 
-### AppDelete 
-`[Elevated]`
-Allows users to delete items from a custom list of applications directories.  This will only delete the .app file and not the supporting files that go along with it.
+- [Dialog Icon Creator](../tree/main/DialogIconCreator)
+- [Dialog Inventory](../tree/main/DialogInventory)
+- [Dialog Message](../tree/main/DialogMsg)
+- [Dialog Progress](../tree/main/DialogProgress)
+- [JAMF Branding Manager](../tree/main/JAMFBrandingManager)
+- [Wallpaper Picker](../tree/main/WallpaperPicker)
 
-### Architecture Scan
-Shows you a list of applications are their architecture (Intel or Apple Silicon).
+</td>
+</tr>
+</table>
 
-### Battery Info 
-`[Automation]` `[First Aid]`
-Shows battery usage statistics and can warn you if you battery is in critical condition.
+## Featured Jamf Pro Tools
 
-### Change FV Key 
-`[HelpDesk]`
-This will force a regen & escrow of the local FileVault key...it will not be stored in your MDM until you do an inventory.
+| Project | Primary use |
+| --- | --- |
+| [JAMF Get DDM Info](../tree/main/JAMFGetDDMInfo) | Review Declarative Device Management and Blueprint information. |
+| [JAMF Static Group Utility](../tree/main/JAMFStaticGroupUtility) | View, add, remove, and migrate static-group membership. |
+| [JAMF Retrieve Expiration Dates](../tree/main/JAMFRetrieveExpireDates) | Report on Jamf Pro certificates, tokens, invitations, and expiration dates. |
+| [JAMF Recovery Lock](../tree/main/JAMFRecoveryLock) | View, set, and clear Recovery Lock on Apple silicon Macs. |
+| [JAMF Branding Manager](../tree/main/JAMFBrandingManager) | Manage Jamf Self Service branding through a SwiftDialog workflow. |
+| [JAMF Clear Failed MDM](../tree/main/JAMFClearFailedMDM) | Review and clear failed MDM commands. |
+| [JAMF Config Profile Search](../tree/main/JAMFConfigProfileSearch) | Search configuration profiles for keys and configuration data. |
+| [JAMF Backup Scripts](../tree/main/JAMFBackupScripts) | Export and back up Jamf Pro scripts. |
 
-### ClearBrowserCache 
-`[First Aid]`
-Allows you to do a "one-click" clear browsers caches from all installed browsers.
+## Getting Started
 
-### DeleteExpiredCertificates  
-`[Automation] - Silent Mode` `[First Aid]`
-Remove expired certificates from your keychain.  Can be configured for specific Cert types.
+1. Select the category that best matches the task.
+2. Open the project folder.
+3. Review the project README and version history.
+4. Confirm Jamf Pro API privileges, script parameters, dependencies, and branding requirements.
+5. Test the workflow in a non-production Jamf Pro environment before broad deployment.
 
-### DeletePrinters 
-`[Elevated]` `[First Aid]`
-Allows the end-user to delete printers from their system..local admin not required.
+## Common Dependencies
 
-### Device Compliance 
-`[Automation]` `[First Aid]`
-Verify presence of Microsoft WPJ (Workplace Join Key) in the user's Keychain.
+Depending on the project, scripts may use:
 
-### DialogIconCreater  
-Simple script allowing you to create custom icons (and overlay icons).  Multiple icon options are available (.app, SF Icons, built-in).
+- [Jamf Pro](https://www.jamf.com/products/jamf-pro/)
+- [SwiftDialog](https://github.com/swiftDialog/swiftDialog)
+- `zsh`
+- `jq`
+- Jamf Pro API credentials or OAuth client credentials
+- Jamf Pro policies and custom event triggers
 
-### DialogInventory 
-`[Back-End]`
-Will display a GUI screen during JAMF recon commands so that the user can see some progress.
+Always review the project-specific documentation before deployment.
 
-### DialogMsg 
-`[Back-End]`
-Powerful Multilingual notification window with several customizable options.
+## Repository
 
-### DialogProgress 
-`[Back-End]` 
-Show a progress bar when deploying lengthy installs (such as Xcode or office), to give user feedback on progress.
+Browse the complete repository: [JAMF-Pro-Scripts](https://github.com/ScottEKendall/JAMF-Pro-Scripts)
 
-### DiskUsage 
-`[First Aid]`
-Quick scan to show the top 50 larges files (or directories).
+## License
 
-### EntraIDRegistration 
-`[First Aid]`
-Show the status of a users EntraID registration.
-
-### EscrowBootStrap 
-`[Managed]`
-Allows you to assign a bootstrap token to another user. A bootstrap token is a secure credential that allows an MDM to automatically grant Secure Tokens to users, enabling them to unlock FileVault and authorize system updates without manual admin intervention.
-
-### FixProfileOwner 
-`[First Aid]`
-Scan specified directories and makes sure that the current logged in user is the owner (useful for makes sure all files in their $HOME directory has correct permissions)
-
-### ForcePlatformSS  
-`[First Aid]`
-Notification and process to migrate user into Apple's SSO Platform.
-
-### GetBundleID  
-Retrieve the BundleID and TeamID for apps installed on your system.  Useful for assigned managed login items.
-
-### GrantSecureToken 
-`[Managed]` 
-Assign a SecureToken to curent user: A SecureToken is a cryptographic attribute assigned to a user account that allows it to unlock FileVault-encrypted disks and authorize sensitive system operations like software updates. While the Bootstrap Token is an MDM tool to automate management, the SecureToken is the actual permission a local user needs to interact with the Mac's encrypted storage.
-
-### InspectCrowedStrike 
-`[Managed]`
-Shows you the results of Crowdsrike process (if installed).
-
-### JAMFBackupEmailAddres 
-`[Server]`
-Creates a VCF file of contact emails from JAMF inventory records (Useful if you need to do a mass mailing to all managed systems).
-
-### JAMFBackupScripts 
-`[Server]`
-Make a backup copy of your JAMF System Scripts.
-
-### JAMFBackupSSIcons 
-`[Server]`
-Make a backup copy of your JAMF Self Service icons.
-
-### JAMFBinaryRedeploy 
-`[HelpDesk]`
-When a local system stops communicating with JAMF, you can "force" a redeployment of the JAMF binary, it will renew the enrollment.
-
-### JAMFClearFailedMDM 
-`[HelpDesk]`
-Sometimes failed MDM commands will prevent other commands from being delivered.  This will clear the failed MDM commands on a single system.
-
-### JAMFConfigProfileSearch 
-`[Server]`
-Allows you to search thru all of your JAMF Config Profiles for a particular phrase or keyword.  Handy to detemrine if you have multiple configurations for the same thing.
-
-### JAMFGetDDMInfo  
-Search thru all managed systems for JAMF Blueprint (DDM) installations, successes and failures.  Export options available.
-
-### JAMFRecoveryLock 
-`[HelpDesk]`
-Set, View, or Clear the recovery key on a particular system.
-
-### JAMFStaticGroupUtility
-`[HelpDesk]` 
-View, Add or Delete JAMF static group members - IT Support staff cane move users into Static groups
-
-### JAMFSystemUtilities 
-`[Server]`
-Several utilities on one script to perform backups, clear failed MDM commands, Compare Profiles, get application usage & find multiple user assigned systems.  Lots of configuration options.
-
-### Low Disk Space 
-`[Automation]` `[First Aid]`
-Presents the end user with a warning if available disk spaces exceeds threshold, reminding them to clear up their Hard Drive.
-
-### MigrateUserAccunt 
-`[Managed]`
-Basically performs a "rename" on a local users account, but this performs a create user, migrate data and backup process (much safer than a rename).
-
-### MigrationWizard 
-`[Elevated]` `[First Aid]`
-Think of this as the Apple Migration Wizard, but doesn't require admin rights to operate.  Very useful for migrating files between computers.
-
-### MountNetworkDrive 
-`[First Aid]` `[First Aid]`
-This can be used to connect to network drives when the user is either on-prem or connected over VPN.
-
-### Move Desktop Docs
-`[Elevated]` `[First Aid]`
-Use this to migrate a users Desktop & Documents folder to a shared location and create a link to the newly migrated files.  Useful for multi-user Macs where all data can be shared.
-
-### NukeAdobeCC
-This will erase all evidence of Adobe apps from the system.  Useful for when Adobe starts misbehaving and the normal uninstall doesn't work.
-
-### PasswordExpire 
-`[Automation]` `[First Aid]`
-Presents the user with a notification of when their password is about to expire (less than two weeks) or a notification reminder when less than 7 days
-
-### PPPC Nudge 
-`[Automation]` `[Back-End]`
-Notification system to assist the end user on how to enable Privacy settings.
-
-### ReadDDMSoftwareUpates
-Displays information about pending DDM software updates installed on your system.
-
-### RemoveAdobeApps 
-`[Elevated]` `[First Aid]`
-Will display all of the Adobe apps on a system and allow the user to choose what can be removed (you can run this in interactive mode or silent mode).
-
-### Reset Keychain 
-`[Elevated]` `[First Aid]`
-Sometimes items in the keychain can get corrupted.  This will make a backup copy and create a new blank keychain
-
-### Restart zScaler 
-`[Automation]`
-This will attempt to restart the zScaler tunnel if it is not active and/or perform a restart if necessary.
-
-### RetieveFV 
-`[HelpDesk]`
-Retrieves & Displays the FileVault recovery key from JAMF so you can give it to the end user
-
-### SetDefaultApps 
-`[First Aid]`
-Ability to assign defaults apps to be opened when documents are opened.  Can set mailto: http: ftp: and others.
-
-### SpeedTest 
-`[First Aid]`
-Quick speed test of a users internet connection.
-
-### TextFileSearch
-Search thru any given directory of scripts / text files for a particular key / string.
-
-### Uptime 
-`[Automation]` `[First Aid]`
-Displays the numbers of days since a system has been restarted with an option to restart
-
-### ViewInventory 
-`[HelpDesk] - JAMF Inventory` `[First Aid]`
-Displays a quick "snapshot" inventory of various items of a system (either local or JAMF inventory)
-
-### ViewLogs 
-`[First Aid]`
-Highly customizable log viewer, so users can send in emails of log files
-
-### WallpaperPicker 
-`[First Aid]`
-Shows the users a "carousel" of pictures and allows them to set their background to the chosen picture
-
-### WhatsMyIP 
-`[First Aid]`
-Displays all of the IPv4 addresses found on a system (including Cisco VPN)
-
-### WindowsNameFix 
-`[First Aid]`
-Make sure all of your macOS files are windows "safe"...useful for upload to OneDrive, DropBox, etc
+This repository is licensed under the [GNU General Public License v3.0](../blob/main/LICENSE).
